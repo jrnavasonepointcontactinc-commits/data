@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Productivity v2</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+
+    <style>
+        
+        :root { --accent: #00ffcc; --bg: #0a0e27; --panel: rgba(255, 255, 255, 0.03); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: sans-serif; background: var(--bg); color: #fff; line-height: 1.6; }
+
+        /* Navigation */
+        nav { position: fixed; width: 100%; padding: 15px 50px; background: rgba(10, 14, 39, 0.9); backdrop-filter: blur(8px); z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 14px; opacity: 0.8; }
+        .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+        /* Network Banner */
+        .network-banner { position: fixed; top: -50px; width: 100%; padding: 10px; text-align: center; transition: 0.4s; z-index: 2000; }
+        .network-banner.show { top: 0; }
+        .offline { background: #e53935; }
+        .online { background: #43a047; }
+
+        /* Sections */
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .hero { text-align: center; padding: 120px 20px; background: radial-gradient(circle at top, #1a1f3a, #0a0e27); }
+        .hero h1 { font-size: 3rem; color: var(--accent); margin-bottom: 15px; }
+
+        /* Dashboard Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--panel); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .card h3 { margin-bottom: 15px; color: var(--accent); }
+        .btn-link { display: block; padding: 10px; margin: 8px 0; background: rgba(255,255,255,0.05); color: #fff; text-decoration: none; border-radius: 8px; font-size: 13px; }
+        .btn-link:hover { background: var(--accent); color: #0a0e27; }
+
+        /* Productivity Styles */
+        .dashboard-container { background: var(--panel); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        .section-title { color: var(--accent); margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--accent); }
+        input, select, textarea { width: 100%; padding: 10px; border-radius: 5px; border: none; }
+        
+
+
+
+        /* Table */
+        .table-container { background: var(--panel); padding: 20px; border-radius: 15px; margin-top: 20px; overflow-x: auto; }
+        table.dataTable { border-collapse: collapse !important; color: #fff !important; }
+        .dt-center { text-align: center; }
+
+        /* CTA Button */
+        .cta-button { background: var(--accent); color: #0a0e27; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .cta-button:disabled { background: #555; }
+        
+        footer { padding: 40px; text-align: center; opacity: 0.6; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div id="netBanner" class="network-banner"></div>
+
+    <nav>
+        <div class="nav-container">
+            <strong style="color:var(--accent)">WORKSHOP v2</strong>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#dash">Dashboard</a></li>
+                <li><a href="#news">Announcements</a></li>
+                <li><a href="#Productivity">Productivity</a></li>
+                <li><a href="#reports">Record</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Standard Repair</h1>
+        <p>Unit Diagnostic • Component Replacement • Functional Testing</p>
+    </section>
+
+    <section id="dash">
+        <div class="grid">
+            <div class="card">
+                <h3>Monitoring</h3>
+                <a href="https://opci-cms.com/" target="_blank" class="btn-link">ACMS Terminal</a>
+                <a href="https://docs.google.com/spreadsheets/d/1Qa9rXWOXBy2cRlRHfhd3vJjJ_fkxZSmC/" target="_blank" class="btn-link">SCM - PAPI Monitoring</a>
+                <a href="https://docs.google.com/spreadsheets/d/1_w0nCDZ84zYWKe8DI26x87CIldqU4U4lHZBHjwuOhRo/" target="_blank" class="btn-link">Workshop Monitoring V2</a>
+            </div>
+            <div class="card">
+                <h3>Parts Request</h3>
+                <a href="https://docs.google.com/spreadsheets/d/1Vp6-wdG0mKLF_EunMT_EH_2nzOVWtufPRw6WWKnLeu8/" target="_blank" class="btn-link">IMS - WSE Request</a>
+                <a href="https://docs.google.com/spreadsheets/d/1umAZZ0QOP7j3_RwhhB-fUihf-7oGnUpSYtjfoG8IYGA/" target="_blank" class="btn-link">Internal WSE Request</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2 style="margin-bottom:20px">Announcements</h2>
+        <div class="table-container">
+            <table id="ANNOUNCEM" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </section>
+
+    <section id="Productivity">
+        <div class="dashboard-container">
+            <h2 class="section-title">Workshop Productivity Form</h2>
+            <form id="cForm">
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="MODE">Mode</label>
+                        <input list="mode" name="MODE" id="MODE" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="WSE Name">WSE Name</label>
+                        <input list="WSname" name="WSE Name" id="WSE Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="Serial Number">Serial Number</label>
+                        <input type="text" name="Serial Number" id="Serial Number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="Module Description">Module Description</label>
+                        <input list="module" name="Module Description" id="Module Description" required>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:20px">
+                    <h3>Details & Timing</h3>
+                    <div class="grid">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" name="Date 1" id="Date 1" required>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px">
+                            <input type="checkbox" id="NTF" name="NTF" value="YES">
+                            <label for="NTF">No Trouble Found</label>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px">
+                            <input type="checkbox" id="B-NEW" name="B-NEW MODULES" value="BN">
+                            <label for="B-NEW">Brand New</label>
+                        </div>
+                    </div>
+
+                    <div class="grid" style="margin-top:15px">
+                        <div class="form-group"><label>RTS 1</label><input type="time" name="RTS1" required></div>
+                        <div class="form-group"><label>RTE 1</label><input type="time" name="RTE1" required></div>
+                        <div class="form-group"><label>Status 1</label><input list="STATUS" name="Status1" required></div>
+                    </div>
+
+                     <div class="grid" style="margin-top:15px">
+                        <div class="form-group"><label>RTS 2</label><input type="time" name="RTS2" ></div>
+                        <div class="form-group"><label>RTE 2</label><input type="time" name="RTE2" ></div>
+                        <div class="form-group"><label>Status 2</label><input list="STATUS" name="Status2" ></div>
+                    </div>
+
+
+ <div class="grid" style="margin-top:15px">
+                        <div class="form-group"><label>RTS 3</label><input type="time" name="RTS3" ></div>
+                        <div class="form-group"><label>RTE 3</label><input type="time" name="RTE3" ></div>
+                        <div class="form-group"><label>Status 3</label><input list="STATUS" name="Status3" ></div>
+                    </div>
+
+
+
+                </div>
+
+                <div class="grid" style="margin-top:20px">
+                    <div class="form-group">
+                        <label>Repair Action Done / Remarks</label>
+                        <textarea name="REPAIR ACTION DONE" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Pre-Test Findings</label>
+                        <textarea name="WS Pre-Test" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <center style="margin-top:30px">
+                    <button type="submit" id="submitBtn" class="cta-button">
+                        <span id="btnText">SUBMIT PRODUCTIVITY</span>
+                        <span id="btnLoader" class="loader" style="display:none;"></span>
+                    </button>
+                </center>
+            </form>
+        </div>
+    </section>
+
+    <section id="reports">
+        <div class="dashboard-container">
+            <h2 class="section-title">Productivity Record</h2>
+            <div class="table-container">
+                <table id="viewing" class="display" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Returns</th>
+                            <th>Mode</th>
+                            <th>WSE Name</th>
+                            <th>Serial</th>
+                            <th>Module</th>
+                            <th>Date</th>
+                            <th>MTTR</th>
+                            <th>REPAIR ACTION DONE</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <datalist id="STATUS">
+        <option value="DONE">DONE</option>
+        <option value="JUNK">JUNK</option>
+        <option value="BACK-JOB">BACK-JOB</option>
+        <option value="ON-GOING">ON-GOING</option>
+    </datalist>
+
+    <datalist id="mode">
+        <option value="Quality Check">QUALITY CHECK</option>
+        <option value="Repair">REPAIR</option>
+        <option value="Other Productivity">OTHER PRODUCTIVITY</option>
+    </datalist>
+
+    <datalist id="WSname">
+        <option value="ABUQUE, LEENARC D.">ABUQUE, LEENARC D.</option>
+        <option value="FLORES, RAMIRO M.">FLORES, RAMIRO M.</option>
+        <option value="GONZALES, MARK ANTHONY B.">GONZALES, MARK ANTHONY B.</option>
+        <option value="NAVAS, JAMES ROY S.">NAVAS, JAMES ROY S.</option>
+    </datalist>
+
+    <datalist id="module">
+        <option value="12.1 inch LCD B0 PROCASH">12.1 inch LCD B0 PROCASH</option>
+        <option value="15 inch TOUCHSCREEN A/G">15 inch TOUCHSCREEN A/G</option>
+        <option value="CARD READER V2XU USB">CARD READER V2XU USB</option>
+        <option value="NCR REJECT CASSETTE">NCR REJECT CASSETTE</option>
+    </datalist>
+
+
+
+
+
+
+
+    <footer>
+        <p>© 2026 Workshop Productivity | Designed by James Roy S. Navas</p>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        $(document).ready(function () {
+            // Announcements Table
+            $('#ANNOUNCEM').DataTable({
+                ajax: { url: 'https://script.google.com/macros/s/AKfycbxpS_OamCJv6RyJjqBfyOgIGxdrhPoeyaXy90duKPe4ITAzXuIfBLNSigtAqUgeUk_I/exec', dataSrc: 'data' },
+                columns: [
+                    { data: 'Description' },
+                    { data: 'Date', render: d => d ? moment(d).format('ll') : '' },
+                    { data: 'Time', render: d => d ? moment(d).format('LT') : '' }
+                ],
+                order: [[1, 'desc']],
+                pageLength: 10
+            });
+
+            // Records Table WSE Prod
+          $('#viewing').DataTable({
+    ajax: {
+        url: 'https://script.google.com/macros/s/AKfycbyqCDZ2U4iVJRVjcU4G1PA4TeXJT-C-Xe3LYePqukbGG8_c5cPgUtHBql_hAVungXWuhA/exec',
+        dataSrc: json => json.data.filter(row => row['MTTR'])
+    },
+
+    columns: [
+        { data: 'RETURNS', title: 'RETURNS' },
+        { data: 'MODE', title: 'MODE' },
+        { data: 'WSE Name', title: 'TECHNICIAN' },
+        { data: 'Serial Number', title: 'SERIAL NO.' },
+        { data: 'Module Description', title: 'MODULE' },
+
+        { 
+            data: 'Date 1',
+            title: 'DATE',
+            render: d => d 
+                ? new Date(d).toLocaleDateString('en-PH')
+                : ''
+        },
+
+        { 
+            data: 'MTTR',
+            title: 'MTTR',
+            className: 'dt-center',
+            render: d => d 
+                ? Number(d).toFixed(2) + ' hrs'
+                : ''
+        },
+
+        /* HIDDEN DETAILS */
+        { 
+            data: 'REPAIR ACTION DONE',
+            visible: false
+        },
+
+        { 
+            data: 'FINAL STATUS',
+            title: 'STATUS'
+        }
+    ],
+
+    responsive: true,
+    pageLength: 10,
+    order: [[5, 'desc']]
+});
+
+            // Form Submit
+            const scriptURL = "https://script.google.com/macros/s/AKfycbxVomwLwqubGLN5Avgh-jRyi2cTNQLWdXq71iBzx5C7RyhR0JB5qbhKhssbCppwEFpQvg/exec";
+            $('#cForm').on('submit', function(e) {
+                e.preventDefault();
+                const btn = $('#submitBtn');
+                btn.prop('disabled', true).find('#btnText').text('Submitting...');
+                
+                fetch(scriptURL, { method: 'POST', body: new FormData(this) })
+                .then(res => res.json())
+                .then(data => {
+                    alert("Success!");
+                    this.reset();
+                })
+                .catch(err => alert("Error submitting form."))
+                .finally(() => {
+                    btn.prop('disabled', false).find('#btnText').text('SUBMIT PRODUCTIVITY');
+                });
+            });
+        });
+
+        // Network check
+        function updateNet() {
+            const b = document.getElementById('netBanner');
+            if (navigator.onLine) {
+                b.className = 'network-banner online show';
+                b.innerText = 'Connected';
+                setTimeout(() => b.classList.remove('show'), 2000);
+            } else {
+                b.className = 'network-banner offline show';
+                b.innerText = 'Offline Mode';
+            }
+        }
+        window.addEventListener('online', updateNet);
+        window.addEventListener('offline', updateNet);
+    </script>
+</body>
+</html>
